@@ -335,7 +335,7 @@ export class QuestsService {
       const dateKeys = Object.keys(questDates).map(key => parseInt(key));
       dateKeys.sort((a, b) => a - b);
       
-      for (let i = 1; i < dateKeys.length; i++) {
+      for (let i = 1; i <= dateKeys.length; i++) {
         const currentKey = dateKeys[i - 1];
         const nextKey = dateKeys[i];
   
@@ -438,6 +438,30 @@ export class QuestsService {
       const { nextDate } = this.getNextDate(this.questDates);
       this.nextDate = nextDate;
 
+      // If there is no nextDate, we are filling the last questionnaire
+      if (!nextDate) {
+
+        const index = this.num_instance;
+
+        this.getQuestControlInfo(id).subscribe(data => {
+
+          this.isEnabledMonitoring = data[0]['control_seguimiento___' + index] === '1' ? '2' : '1';
+          this.isEnabledBarthelseg = data[0]['control_barthelseg___' + index] === '1' ? '2' : '1';
+          this.isEnabledFacseg = data[0]['control_facseg___' + index] === '1' ? '2' : '1';
+          this.isEnabledNeuroQol = data[0]['control_neuroqol___' + index] === '1' ? '2' : '1';
+
+          enabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol];
+
+          this.numEnabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol].filter(quest => quest === '1').length;
+          console.log("**", this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol, " - Calculate Enabled Quest Number: ", this.numEnabledQuests)
+          this.questFilled.emit();
+
+          observer.next({ enabledQuests, nextDate });
+          observer.complete();
+        });
+        return;
+      }
+
       const index = this.num_instance
 
       if (index !== 0) {
@@ -451,7 +475,7 @@ export class QuestsService {
 
           enabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol];
   
-          this.numEnabledQuests = parseInt(this.isEnabledMonitoring) + parseInt(this.isEnabledBarthelseg) + parseInt(this.isEnabledFacseg) + parseInt(this.isEnabledNeuroQol);
+          this.numEnabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol].filter(quest => quest === '1').length;
           console.log("**", this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol, " - Calculate Enabled Quest Number: ", this.numEnabledQuests)
           this.questFilled.emit();
 
@@ -468,7 +492,7 @@ export class QuestsService {
 
         enabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol];
   
-        this.numEnabledQuests = parseInt(this.isEnabledMonitoring) + parseInt(this.isEnabledBarthelseg) + parseInt(this.isEnabledFacseg) + parseInt(this.isEnabledNeuroQol);
+        this.numEnabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol].filter(quest => quest === '1').length;
         console.log("**", this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol, " - Calculate Enabled Quest Number: ", this.numEnabledQuests)
         this.questFilled.emit();
 
