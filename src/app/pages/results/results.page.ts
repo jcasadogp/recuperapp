@@ -12,6 +12,9 @@ import { Eva } from 'src/app/redcap_interfaces/eva';
 import * as echarts from 'echarts';
 import type { EChartsOption } from 'echarts';
 
+// Constants
+import { DEFAULT_CONTROL_DATA } from 'src/app/constants/redcap-defaults';
+
 
 @Component({
   selector: 'app-results',
@@ -204,7 +207,9 @@ export class ResultsPage implements OnInit {
       next: (data) => {
         console.log("QUEST DATA", data)
 
-        this.getQuestChart(data)
+        const safeData = (data && data.length > 0) ? data : DEFAULT_CONTROL_DATA;
+
+        this.getQuestChart(safeData)
         if (event) event.target.complete();
       },
       error: (err) => {
