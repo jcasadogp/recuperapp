@@ -172,6 +172,9 @@ export class ResultsPage implements OnInit {
       },
       yAxis: {
         type: 'value',
+        min: 0,
+        max: 10,
+        interval: 1,
         splitLine: {
           show: true,
         },
