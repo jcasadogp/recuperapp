@@ -36,6 +36,9 @@ ion-container {
 .page-component-header {
     
     padding-top: env(safe-area-inset-top);
+
+    // Fallback para Android
+    padding-top: max(env(safe-area-inset-top), var(--ion-safe-area-top, 0px));
     
     ion-toolbar {
         --background: #4663ac;
