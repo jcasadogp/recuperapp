@@ -21,6 +21,9 @@ import { BarthelsegForm } from 'src/app/interfaces/barthelseg-form';
 import { FacsegForm } from 'src/app/interfaces/facseg-form';
 import { NeuroQoLForm } from 'src/app/interfaces/neuro_qol-form';
 
+// Constants
+import { DEFAULT_CONTROL_DATA } from 'src/app/constants/redcap-defaults';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -375,13 +378,14 @@ export class QuestsService {
       if (index !== 0) {
         console.log(this.id)
         const controlData = await firstValueFrom(this.getQuestControlInfo(this.id));
-        console.log(controlData)
+        const safeControlData = (controlData && controlData.length > 0) ? controlData : DEFAULT_CONTROL_DATA;
+        console.log(safeControlData)
         
         const allControlsEnabled = 
-          controlData[0]['control_facseg___' + index] === "1" &&
-          controlData[0]['control_barthelseg___' + index] === "1" &&
-          controlData[0]['control_seguimiento___' + index] === "1" &&
-          controlData[0]['control_neuroqol___' + index] === "1";
+          safeControlData[0]['control_facseg___' + index] === "1" &&
+          safeControlData[0]['control_barthelseg___' + index] === "1" &&
+          safeControlData[0]['control_seguimiento___' + index] === "1" &&
+          safeControlData[0]['control_neuroqol___' + index] === "1";
           
         if (allControlsEnabled) {
           const pendingNotifications: PendingResult = await this.notifSrvc.getPendingNotifications();
@@ -445,10 +449,12 @@ export class QuestsService {
 
         this.getQuestControlInfo(id).subscribe(data => {
 
-          this.isEnabledMonitoring = data[0]['control_seguimiento___' + index] === '1' ? '2' : '1';
-          this.isEnabledBarthelseg = data[0]['control_barthelseg___' + index] === '1' ? '2' : '1';
-          this.isEnabledFacseg = data[0]['control_facseg___' + index] === '1' ? '2' : '1';
-          this.isEnabledNeuroQol = data[0]['control_neuroqol___' + index] === '1' ? '2' : '1';
+          const safeControlData = (data && data.length > 0) ? data : DEFAULT_CONTROL_DATA;
+
+          this.isEnabledMonitoring = safeControlData[0]['control_seguimiento___' + index] === '1' ? '2' : '1';
+          this.isEnabledBarthelseg = safeControlData[0]['control_barthelseg___' + index] === '1' ? '2' : '1';
+          this.isEnabledFacseg = safeControlData[0]['control_facseg___' + index] === '1' ? '2' : '1';
+          this.isEnabledNeuroQol = safeControlData[0]['control_neuroqol___' + index] === '1' ? '2' : '1';
 
           enabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol];
 
@@ -467,11 +473,13 @@ export class QuestsService {
       if (index !== 0) {
         
         this.getQuestControlInfo(id).subscribe(data => {
+
+          const safeControlData = (data && data.length > 0) ? data : DEFAULT_CONTROL_DATA;
           
-          this.isEnabledMonitoring = data[0]['control_seguimiento___' + index] === '0' ? '1' : '0';
-          this.isEnabledBarthelseg = data[0]['control_barthelseg___' + index] === '0' ? '1' : '0';
-          this.isEnabledFacseg = data[0]['control_facseg___' + index] === '0' ? '1' : '0';
-          this.isEnabledNeuroQol = data[0]['control_neuroqol___' + index] === '0' ? '1' : '0';
+          this.isEnabledMonitoring = safeControlData[0]['control_seguimiento___' + index] === '0' ? '1' : '0';
+          this.isEnabledBarthelseg = safeControlData[0]['control_barthelseg___' + index] === '0' ? '1' : '0';
+          this.isEnabledFacseg = safeControlData[0]['control_facseg___' + index] === '0' ? '1' : '0';
+          this.isEnabledNeuroQol = safeControlData[0]['control_neuroqol___' + index] === '0' ? '1' : '0';
 
           enabledQuests = [this.isEnabledMonitoring, this.isEnabledBarthelseg, this.isEnabledFacseg, this.isEnabledNeuroQol];
   
