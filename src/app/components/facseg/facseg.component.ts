@@ -94,9 +94,9 @@ export class FacsegComponent  implements OnInit {
   * - If the form contains data, prompts the user with a confirmation alert before closing.
   */
   dismissModal(): void {
-    var i = Object.keys(this.facseg_form).length;
+    var fieldCount = Object.keys(this.facseg_form).length;
     
-    if(i == 0){
+    if(fieldCount === 0){
       this.modalCntrl.dismiss().then().catch();
     } else {
       this.presentCloseAlert().then(data => {});

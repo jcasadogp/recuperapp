@@ -25,7 +25,7 @@ export class MonitoringComponent  implements OnInit {
     private storageSrvc: StorageService
   ) {
     this.currentDate_string = new Date().toISOString();
-    this.monitoring_form.f_exitus_seguimiento = this.currentDate_string
+    // this.monitoring_form.f_exitus_seguimiento = this.currentDate_string
    }
    
   /**
@@ -89,9 +89,9 @@ export class MonitoringComponent  implements OnInit {
       num = 9
     }
     
-    var i = Object.keys(this.monitoring_form).length;
+    var fieldCount = Object.keys(this.monitoring_form).length;
 
-    if (i < num) {
+    if (fieldCount < num) {
       this.presentEmptyFieldsAlert();
     } else {
       const loading = await this.loadingCntrl.create({ spinner: 'crescent' });
@@ -137,9 +137,9 @@ export class MonitoringComponent  implements OnInit {
   * - If the form contains data, prompts the user with a confirmation alert before closing.
   */
   dismissModal(): void {
-    var i = Object.keys(this.monitoring_form).length;
+    var fieldCount = Object.keys(this.monitoring_form).length;
     
-    if(i == 0){
+    if(fieldCount === 0){
       this.modalCntrl.dismiss().then().catch();
     } else {
       this.presentCloseAlert().then(data => {});

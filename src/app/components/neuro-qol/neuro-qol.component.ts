@@ -68,10 +68,9 @@ export class NeuroQolComponent  implements OnInit {
 
     this.neuroqol_form.f_neuroqol = new Date().toISOString().split('T')[0]
 
-    var i = Object.keys(this.neuroqol_form).length;
-    console.log(i)
-
-    if(i < 20){
+    var fieldCount = Object.keys(this.neuroqol_form).length;
+    
+    if(fieldCount < 20){
       this.presentEmptyFieldsAlert();
     } else {
       const loading = await this.loadingCntrl.create({ spinner: 'crescent' });
@@ -96,9 +95,9 @@ export class NeuroQolComponent  implements OnInit {
   * - If the form contains data, prompts the user with a confirmation alert before closing.
   */
   dismissModal(): void {
-    var i = Object.keys(this.neuroqol_form).length;
+    var fieldCount = Object.keys(this.neuroqol_form).length;
     
-    if(i == 0){
+    if(fieldCount === 0){
       this.modalCntrl.dismiss().then().catch();
     } else {
       this.presentCloseAlert().then(data => {});

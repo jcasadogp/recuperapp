@@ -96,7 +96,7 @@ export class BarthelsegComponent  implements OnInit {
   */
   dismissModal(): void {
     var fieldCount = Object.keys(this.barthelseg_form).length;
-
+    
     if (fieldCount === 0) {
         this.modalCntrl.dismiss().then().catch();
     } else {
