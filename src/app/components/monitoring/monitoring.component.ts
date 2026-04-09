@@ -83,14 +83,16 @@ export class MonitoringComponent  implements OnInit {
     if (this.monitoring_form.f_exitus_seguimiento) {
       this.monitoring_form.f_exitus_seguimiento = transformDateToYMD(this.monitoring_form.f_exitus_seguimiento);
       console.log(this.monitoring_form.f_exitus_seguimiento);
-      num = 10
+      num = 11
     } else {
       console.log("f_exitus_seguimiento is undefined");
-      num = 9
+      num = 10
     }
     
-    var fieldCount = Object.keys(this.monitoring_form).length;
+    this.monitoring_form.f_seguimiento = new Date().toISOString().split('T')[0]; // Set current date
 
+    var fieldCount = Object.keys(this.monitoring_form).length;
+    
     if (fieldCount < num) {
       this.presentEmptyFieldsAlert();
     } else {
