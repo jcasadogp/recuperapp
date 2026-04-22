@@ -25,6 +25,7 @@ log.txt
 
 # Android
 /android
+*.jks
 
 # IOS
 /ios
