@@ -50,9 +50,9 @@
     <ion-item *ngIf="notifyEva" lines = "none" color="danger">
       <b>¡Debe completar el Diario de Dolor!</b></ion-item>
 
-      <ion-row style="display: flex; align-items: stretch;">
+    <ion-row style="display: flex; align-items: stretch;">
       <ion-col size=6>
-        <ion-card class="notifications-card" (click)="presentNotificationsModal()" style="height: 100%;">
+        <ion-card class="notifications-card" (click)="presentNotificationsModal()">
           <ion-card-content>
             <ion-icon size="large" name="notifications-outline"></ion-icon>
             <ion-card-title>Notificaciones pendientes</ion-card-title>
@@ -61,7 +61,7 @@
       </ion-col>
 
       <ion-col size=6>
-        <ion-card no padding class="diary-card" (click)="presentEvaModal()" style="height: 100%;">
+        <ion-card class="diary-card" (click)="presentEvaModal()">
           <ion-card-content>
             <ion-icon size="large" name="add-circle-outline"></ion-icon>
             <ion-card-title>Diario de dolor</ion-card-title>
@@ -69,5 +69,25 @@
         </ion-card>
       </ion-col>
     </ion-row>
+
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="legal-card" (click)="presentTermsModal()">
+          <ion-card-content>
+            <ion-card-title>Términos y Condiciones de Uso</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-card class="legal-card" (click)="presentPrivacyModal()">
+          <ion-card-content>
+            <ion-card-title>Política de Privacidad</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+
   </ion-grid>
 </ion-content>

@@ -4,7 +4,7 @@
 }
 
 ion-item {
-  
+
   --background: white;
 
   .home-name {
@@ -14,7 +14,7 @@ ion-item {
     padding-top: 8px;
     padding-bottom: 7px;
   }
-  
+
   .home-date {
     font-size: 16px;
     padding-left: 14px;
@@ -22,19 +22,31 @@ ion-item {
     padding-bottom: 8px;
   }
 }
-  
+
 ion-card {
   border-radius: 10px;
   width: 100%;
   margin: 0 !important;
 
-  ion-card-header{
+  // Todas las cards de una misma ion-row igualan su altura a la de la
+  // fila (que ion-row ya estira vía flexbox), y centran su contenido
+  // verticalmente — así da igual si el título ocupa una línea o dos.
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  ion-card-header {
     height: 0px;
   }
 
-  ion-card-content{
+  ion-card-content {
     text-align: center;
+    display: flex;
+    flex-direction: column; // icono encima del texto, no en línea
+    align-items: center;
     justify-content: center;
+    width: 100%;
     padding: 25px;
   }
 
@@ -47,12 +59,31 @@ ion-card {
     font-size: 16px;
     font-weight: bold;
   }
+
+  // Variante "legal" (Términos y Condiciones / Política de Privacidad):
+  // hereda la altura/centrado de arriba y solo sobreescribe lo estético.
+  &.legal-card {
+    box-shadow: none;
+    border: 1px solid #dfe3ec;
+
+    ion-card-content {
+      padding: 12px;
+    }
+
+    ion-card-title {
+      color: #8a93a6;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
 }
 
-.profile-card{  --background: #c8d9ed;  }
-.information-card{  --background: #e1f1fd;  }
-.notifications-card{  --background: #cae2f8;  }
-.diary-card{ --background: #c2cef8; }
+.profile-card { --background: #c8d9ed; }
+.information-card { --background: #e1f1fd; }
+.notifications-card { --background: #cae2f8; }
+.diary-card { --background: #c2cef8; }
 
 #logo_recuperapp {
   display: flex;
@@ -60,8 +91,8 @@ ion-card {
   align-items: center;
 
   img {
-      height: 90px;
-      margin-top: 2%;
-      margin-bottom: 2%;
+    height: 90px;
+    margin-top: 2%;
+    margin-bottom: 2%;
   }
 }

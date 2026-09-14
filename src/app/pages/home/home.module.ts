@@ -12,6 +12,8 @@ import { ProfileComponent } from 'src/app/components/profile/profile.component';
 import { InformationComponent } from 'src/app/components/information/information.component';
 import { EvaComponent } from 'src/app/components/eva/eva.component';
 import { PendingNotificationsComponent } from 'src/app/components/pending-notifications/pending-notifications.component';
+import { TermsComponent } from 'src/app/components/terms/terms.component';
+import { PrivacyComponent } from 'src/app/components/privacy/privacy.component';
 
 @NgModule({
   imports: [
@@ -20,7 +22,7 @@ import { PendingNotificationsComponent } from 'src/app/components/pending-notifi
     IonicModule,
     HomePageRoutingModule
   ],
-  declarations: [HomePage, ProfileComponent, InformationComponent, PendingNotificationsComponent, EvaComponent],
+  declarations: [HomePage, ProfileComponent, InformationComponent, PendingNotificationsComponent, EvaComponent, TermsComponent, PrivacyComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class HomePageModule {}

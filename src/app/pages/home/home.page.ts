@@ -8,6 +8,8 @@ import { PendingNotificationsComponent } from 'src/app/components/pending-notifi
 import { InformationComponent } from 'src/app/components/information/information.component';
 import { ProfileComponent } from 'src/app/components/profile/profile.component';
 import { EvaComponent } from 'src/app/components/eva/eva.component';
+import { TermsComponent } from 'src/app/components/terms/terms.component';
+import { PrivacyComponent } from 'src/app/components/privacy/privacy.component';
 
 // Services
 import { StorageService } from 'src/app/services/storage/storage.service';
@@ -293,6 +295,38 @@ export class HomePage implements OnInit {
       });
     } catch (error) {
       console.error("Error presenting EVA modal:", error);
+    }
+  }
+
+  /**
+   * Presents a modal displaying Terms and Conditions of Use.
+   * 
+   * @returns {Promise<void>} A promise that resolves when the modal is presented.
+   */
+  async presentTermsModal(): Promise<void> {
+    try {
+      const modal = await this.modalCntrl.create({
+        component: TermsComponent
+      });
+      await modal.present();
+    } catch (error) {
+      console.error("Error presenting Terms and Conditions of Use modal:", error);
+    }
+  }
+
+  /**
+   * Presents a modal displaying Privacy Policy.
+   * 
+   * @returns {Promise<void>} A promise that resolves when the modal is presented.
+   */
+  async presentPrivacyModal(): Promise<void> {
+    try {
+      const modal = await this.modalCntrl.create({
+        component: PrivacyComponent
+      });
+      await modal.present();
+    } catch (error) {
+      console.error("Error presenting Privacy Policy modal:", error);
     }
   }
 
