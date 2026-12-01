@@ -1,6 +1,9 @@
 # RecuperApp
 
-App móvil desarrollada con Ionic + Angular para la medir la recuperación física tras una fractura de cadena y la intervención quirúrgica necesaria.
+[![Google Play](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplay.rajkumaar.co.in%2Fjson%3Fid%3Dirycis.recuperapp2&query=%24.version&label=Google%20Play&prefix=v&logo=googleplay&logoColor=white&color=3DDC84)](https://play.google.com/store/apps/details?id=irycis.recuperapp2)
+[![App Store](https://img.shields.io/itunes/v/6743170944?label=App%20Store&logo=apple&logoColor=white&color=0D96F6)](https://apps.apple.com/es/app/recuperapp/id6743170944)
+
+App móvil desarrollada con Ionic + Angular para la medir la recuperación física tras una fractura de cadera y la intervención quirúrgica necesaria.
 
 ---
 
@@ -191,6 +194,9 @@ ionic cap sync ios
 5. Súbelo a [Google Play Console](https://play.google.com/console) →
    tu app → *Production* (o el track correspondiente) → *Create new release* → sube el `.aab`.
 
+6. Cuando la versión esté publicada, actualiza la insignia **Google Play** al principio
+   de este README con el nuevo `versionName` y `versionCode`.
+
 ---
 
 ### iOS (App Store Connect)
@@ -215,6 +221,9 @@ ionic cap sync ios
 
 6. Tras unos minutos la build aparece en [App Store Connect](https://appstoreconnect.apple.com) →
    tu app → *TestFlight* o *App Store* → selecciona la build y completa la información del release.
+
+7. Cuando Apple apruebe la versión y esté disponible en el App Store, actualiza la insignia
+   **App Store** al principio de este README con la nueva *Version* y *Build*.
 
 > ⚠️ Para subir a App Store necesitas estar en el **Apple Developer Program**
 > y tener los certificados y perfiles de distribución configurados en Xcode.
